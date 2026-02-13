@@ -1,0 +1,15 @@
+fastapi==0.110.0
+uvicorn==0.27.1
+python-dotenv==1.0.1
+
+langchain==0.2.16
+langchain-community==0.2.16
+langchain-google-genai==1.0.8
+
+chromadb==0.4.24
+sentence-transformers==2.6.1
+
+pypdf==4.1.0
+docx2txt==0.8
+
+ddgs==9.10.0

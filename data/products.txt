@@ -1,0 +1,291 @@
+E-Commerce Product Catalog – Electronics & Accessories
+
+--------------------------------------------------
+Product ID: P1001
+Name: iPhone 14
+Category: Smartphone
+Brand: Apple
+Price: ₹79,999
+Features:
+- 6.1-inch Super Retina XDR display
+- A15 Bionic chip
+- Dual 12MP camera system
+- 5G connectivity
+Warranty: 1 year manufacturer warranty
+
+--------------------------------------------------
+Product ID: P1002
+Name: Samsung Galaxy S23
+Category: Smartphone
+Brand: Samsung
+Price: ₹74,999
+Features:
+- AMOLED display
+- Snapdragon processor
+- Triple rear camera
+- 5G support
+Warranty: 1 year manufacturer warranty
+
+--------------------------------------------------
+Product ID: P1003
+Name: OnePlus 11R
+Category: Smartphone
+Brand: OnePlus
+Price: ₹39,999
+Features:
+- Snapdragon 8+ Gen 1
+- 120Hz AMOLED display
+- Fast charging support
+Warranty: 1 year manufacturer warranty
+
+--------------------------------------------------
+Product ID: P1004
+Name: Redmi Note 12 Pro
+Category: Smartphone
+Brand: Xiaomi
+Price: ₹24,999
+Features:
+- AMOLED display
+- MediaTek Dimensity processor
+- 108MP camera
+Warranty: 1 year manufacturer warranty
+
+--------------------------------------------------
+Product ID: P1005
+Name: Realme Narzo 60
+Category: Smartphone
+Brand: Realme
+Price: ₹17,999
+Features:
+- AMOLED display
+- 5000mAh battery
+- Fast charging
+Warranty: 1 year manufacturer warranty
+
+--------------------------------------------------
+Product ID: P2001
+Name: Dell Inspiron 15
+Category: Laptop
+Brand: Dell
+Price: ₹59,999
+Features:
+- Intel Core i5 processor
+- 16GB RAM
+- 512GB SSD
+Warranty: 1 year onsite warranty
+
+--------------------------------------------------
+Product ID: P2002
+Name: HP Pavilion 14
+Category: Laptop
+Brand: HP
+Price: ₹64,999
+Features:
+- Intel Core i5
+- 14-inch Full HD display
+- Lightweight design
+Warranty: 1 year warranty
+
+--------------------------------------------------
+Product ID: P2003
+Name: Lenovo IdeaPad Slim 5
+Category: Laptop
+Brand: Lenovo
+Price: ₹54,999
+Features:
+- Ryzen 5 processor
+- 16GB RAM
+- 512GB SSD
+Warranty: 1 year warranty
+
+--------------------------------------------------
+Product ID: P2004
+Name: ASUS VivoBook 16
+Category: Laptop
+Brand: ASUS
+Price: ₹49,999
+Features:
+- Intel Core i5
+- 16-inch display
+- Backlit keyboard
+Warranty: 1 year warranty
+
+--------------------------------------------------
+Product ID: P2005
+Name: Apple MacBook Air M1
+Category: Laptop
+Brand: Apple
+Price: ₹84,999
+Features:
+- Apple M1 chip
+- 13.3-inch Retina display
+- Long battery life
+Warranty: 1 year manufacturer warranty
+
+--------------------------------------------------
+Product ID: P3001
+Name: Sony WH-1000XM5
+Category: Headphones
+Brand: Sony
+Price: ₹29,999
+Features:
+- Industry-leading noise cancellation
+- 30-hour battery life
+- Wireless Bluetooth
+Warranty: 1 year warranty
+
+--------------------------------------------------
+Product ID: P3002
+Name: Bose QuietComfort 45
+Category: Headphones
+Brand: Bose
+Price: ₹27,999
+Features:
+- Active noise cancellation
+- Lightweight design
+- Clear audio
+Warranty: 1 year warranty
+
+--------------------------------------------------
+Product ID: P3003
+Name: Boat Rockerz 550
+Category: Headphones
+Brand: Boat
+Price: ₹1,999
+Features:
+- Wireless Bluetooth
+- 20-hour battery life
+- Foldable design
+Warranty: 1 year warranty
+
+--------------------------------------------------
+Product ID: P3004
+Name: JBL Tune 760NC
+Category: Headphones
+Brand: JBL
+Price: ₹7,999
+Features:
+- Active noise cancellation
+- Deep bass sound
+- Wireless connectivity
+Warranty: 1 year warranty
+
+--------------------------------------------------
+Product ID: P4001
+Name: Apple Watch Series 8
+Category: Smartwatch
+Brand: Apple
+Price: ₹45,999
+Features:
+- Health monitoring
+- ECG support
+- Always-on display
+Warranty: 1 year warranty
+
+--------------------------------------------------
+Product ID: P4002
+Name: Samsung Galaxy Watch 5
+Category: Smartwatch
+Brand: Samsung
+Price: ₹32,999
+Features:
+- Sleep tracking
+- Fitness monitoring
+- AMOLED display
+Warranty: 1 year warranty
+
+--------------------------------------------------
+Product ID: P4003
+Name: Noise ColorFit Pro 4
+Category: Smartwatch
+Brand: Noise
+Price: ₹3,999
+Features:
+- Fitness tracking
+- SpO2 monitoring
+- Water resistance
+Warranty: 1 year warranty
+
+--------------------------------------------------
+Product ID: P5001
+Name: Logitech MX Master 3S
+Category: Accessories
+Brand: Logitech
+Price: ₹9,999
+Features:
+- Ergonomic wireless mouse
+- Multi-device connectivity
+- High precision sensor
+Warranty: 1 year warranty
+
+--------------------------------------------------
+Product ID: P5002
+Name: Apple Magic Keyboard
+Category: Accessories
+Brand: Apple
+Price: ₹11,999
+Features:
+- Wireless keyboard
+- Rechargeable battery
+- Slim design
+Warranty: 1 year warranty
+
+--------------------------------------------------
+Product ID: P5003
+Name: Samsung T7 Portable SSD
+Category: Storage
+Brand: Samsung
+Price: ₹8,999
+Features:
+- 1TB storage
+- High-speed data transfer
+- Compact design
+Warranty: 3 year warranty
+
+--------------------------------------------------
+Product ID: P6001
+Name: Amazon Echo Dot (5th Gen)
+Category: Smart Home
+Brand: Amazon
+Price: ₹4,999
+Features:
+- Voice assistant support
+- Smart home control
+- Compact speaker
+Warranty: 1 year warranty
+
+--------------------------------------------------
+Product ID: P6002
+Name: Google Nest Mini
+Category: Smart Home
+Brand: Google
+Price: ₹4,499
+Features:
+- Voice control
+- Smart home integration
+- Compact design
+Warranty: 1 year warranty
+
+--------------------------------------------------
+Product ID: P7001
+Name: Canon EOS 1500D
+Category: Camera
+Brand: Canon
+Price: ₹39,999
+Features:
+- DSLR camera
+- 24.1MP sensor
+- Wi-Fi support
+Warranty: 1 year warranty
+
+--------------------------------------------------
+Product ID: P7002
+Name: Sony Alpha ZV-E10
+Category: Camera
+Brand: Sony
+Price: ₹69,999
+Features:
+- Mirrorless camera
+- Vlogging optimized
+- Interchangeable lens
+Warranty: 1 year warranty

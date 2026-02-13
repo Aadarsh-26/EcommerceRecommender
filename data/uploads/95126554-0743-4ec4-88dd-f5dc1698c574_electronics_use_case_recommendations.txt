@@ -1,0 +1,22 @@
+USE-CASE BASED RECOMMENDATIONS
+
+Best Products for Students:
+- Redmi Note 12 (Smartphone)
+- HP 15s (Laptop)
+- Lenovo IdeaPad Slim 3 (Laptop)
+
+Best Products for Gaming:
+- iQOO Neo 7 (Smartphone)
+- Asus ROG Phone 6 (Smartphone)
+- Acer Nitro 5 (Laptop)
+- Asus TUF Gaming F15 (Laptop)
+
+Best Products for Home Entertainment:
+- LG OLED C2 (TV)
+- Sony Bravia X75 (TV)
+- Mi TV 5X (TV)
+
+Best Products Under Budget:
+- Poco M6 Pro (Smartphone)
+- Infinix X1 Slim (Laptop)
+- Mi TV 4A (TV)

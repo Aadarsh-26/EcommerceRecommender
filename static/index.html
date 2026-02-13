@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>RAG Chatbot</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, #eef2ff, #f8fafc);
+        }
+
+        /* NAV */
+        .nav {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            padding: 14px;
+            background: #1e40af;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 18px;
+            border-radius: 8px;
+        }
+
+        .nav-link.active {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        /* CHAT LAYOUT */
+        .chat-wrapper {
+            display: flex;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .chat-container {
+            width: 100%;
+            max-width: 1100px;
+            /* 👈 desktop width */
+            height: calc(100vh - 110px);
+            /* 👈 fill screen below nav */
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* HEADER */
+        .chat-header {
+            padding: 16px;
+            background: #2563eb;
+            color: white;
+            text-align: center;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        /* CHAT BODY */
+        .chat-box {
+            flex: 1;
+            padding: 18px 24px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        /* MESSAGES */
+        .msg {
+            max-width: 70%;
+            /* 👈 wider for desktop */
+            padding: 12px 14px;
+            border-radius: 12px;
+            font-size: 14.5px;
+            line-height: 1.45;
+        }
+
+        .user {
+            align-self: flex-end;
+            background: #2563eb;
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+
+        .bot {
+            align-self: flex-start;
+            background: #f1f5f9;
+            border-bottom-left-radius: 4px;
+        }
+
+        .source {
+            font-size: 11px;
+            opacity: 0.6;
+            margin-top: 6px;
+        }
+
+        .typing {
+            font-style: italic;
+            opacity: 0.7;
+        }
+
+        /* INPUT */
+        .input-area {
+            display: flex;
+            gap: 10px;
+            padding: 16px 18px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        input {
+            flex: 1;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1px solid #d1d5db;
+            font-size: 14px;
+        }
+
+        button {
+            padding: 12px 20px;
+            border-radius: 10px;
+            border: none;
+            background: #2563eb;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button:disabled {
+            background: #9ca3af;
+        }
+
+        /* RESPONSIVE (tablets / small screens) */
+        @media (max-width: 768px) {
+            .chat-container {
+                height: calc(100vh - 90px);
+                border-radius: 0;
+            }
+
+            .msg {
+                max-width: 85%;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="nav">
+        <a href="/" class="nav-link active">Chat</a>
+        <a href="/ingest" class="nav-link">Ingest</a>
+    </div>
+
+    <div class="chat-wrapper">
+        <div class="chat-container">
+
+            <div class="chat-header">🤖 RAG Chatbot</div>
+
+            <div class="chat-box" id="chatBox">
+                <div class="msg bot">Hi! Ask me something about the documents 📄</div>
+            </div>
+
+            <div class="input-area">
+                <input id="userInput" placeholder="Type your question..." />
+                <button id="sendBtn" onclick="sendMessage()">Send</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const input = document.getElementById("userInput");
+        const chatBox = document.getElementById("chatBox");
+        const sendBtn = document.getElementById("sendBtn");
+
+        input.focus();
+        input.addEventListener("keydown", e => { if (e.key === "Enter") sendMessage(); });
+
+        function appendMessage(text, sender, source = null) {
+            const msg = document.createElement("div");
+            msg.className = "msg " + sender;
+            msg.innerHTML = text.replace(/\n/g, "<br>");
+
+            if (source) {
+                const s = document.createElement("div");
+                s.className = "source";
+                s.textContent = "source: " + source;
+                msg.appendChild(s);
+            }
+
+            chatBox.appendChild(msg);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function showTyping() {
+            const t = document.createElement("div");
+            t.id = "typing";
+            t.className = "msg bot typing";
+            t.textContent = "Thinking...";
+            chatBox.appendChild(t);
+        }
+
+        function removeTyping() {
+            const t = document.getElementById("typing");
+            if (t) t.remove();
+        }
+
+        async function sendMessage() {
+            const text = input.value.trim();
+            if (!text) return;
+
+            appendMessage(text, "user");
+            input.value = "";
+            sendBtn.disabled = true;
+            showTyping();
+
+            try {
+                const res = await fetch("/ask", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ question: text })
+                });
+
+                const data = await res.json();
+                removeTyping();
+                appendMessage(data.answer, "bot", data.source);
+            } catch {
+                removeTyping();
+                appendMessage("Something went wrong.", "bot");
+            }
+
+            sendBtn.disabled = false;
+            input.focus();
+        }
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Ingest Documents</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+        }
+
+
+        /* NAV */
+        .nav {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            padding: 12px;
+            background: #1e40af;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 6px 14px;
+            border-radius: 6px;
+        }
+
+        .nav-link.active {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        /* BOX */
+        .container {
+            display: flex;
+            justify-content: center;
+            margin-top: 80px;
+        }
+
+        .box {
+            background: white;
+            padding: 24px;
+            width: 360px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        button {
+            margin-top: 12px;
+            width: 100%;
+            padding: 10px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        #status {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="nav">
+        <a href="/" class="nav-link">Chat</a>
+        <a href="/ingest" class="nav-link active">Ingest</a>
+    </div>
+
+    <div class="container">
+        <div class="box">
+            <h3>Upload Document</h3>
+            <input type="file" id="fileInput" />
+            <button onclick="upload()">Upload & Ingest</button>
+            <p id="status"></p>
+        </div>
+    </div>
+
+    <script>
+        async function upload() {
+            const input = document.getElementById("fileInput");
+            if (!input.files.length) return;
+
+            const formData = new FormData();
+            formData.append("file", input.files[0]);
+
+            document.getElementById("status").innerText = "Uploading...";
+
+            const res = await fetch("/upload", {
+                method: "POST",
+                body: formData
+            });
+
+            const data = await res.json();
+            document.getElementById("status").innerText =
+                data.status === "success"
+                    ? "Ingestion completed successfully!"
+                    : "Upload failed";
+        }
+    </script>
+
+</body>
+
+</html>
